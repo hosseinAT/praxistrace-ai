@@ -1,6 +1,6 @@
 # Azure-Labor und GitLab CI/CD
 
-Dieses Profil ist optional und kann laufende Kosten verursachen. Die lokale Demo benötigt kein Cloud-Konto. Die Infrastruktur wurde statisch geprüft und nicht live bereitgestellt. Nur in einer isolierten Testumgebung mit synthetischen Daten verwenden.
+Dieses Profil ist optional und kann laufende Kosten verursachen. Die lokale Demo benötigt kein Cloud-Konto. GitHub Actions hat den Terraform-Provider initialisiert und die Konfiguration erfolgreich validiert. Eine Bereitstellung in Azure wurde nicht durchgeführt. Nur in einer isolierten Testumgebung mit synthetischen Daten verwenden.
 
 ## Ressourcen und Zugriff
 

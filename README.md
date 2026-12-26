@@ -21,7 +21,7 @@ python -m pip install -r locks/core.txt
 python -m praxistrace serve
 ```
 
-Docker Compose ist als weiterer Startweg vorbereitet. `docker compose up --build` veröffentlicht die Demo auf der lokalen Loopback-Adresse. `docker compose down` stoppt sie und erhält das Datenvolume.
+Docker Compose wurde in GitHub Actions mit einem HTTP-Gesundheitstest geprüft. `docker compose up --build` veröffentlicht die Demo auf der lokalen Loopback-Adresse. `docker compose down` stoppt sie und erhält das Datenvolume.
 
 Die Standardkonfiguration läuft nach der Installation offline. Sie arbeitet mit Zeichen-Trigrammen und extraktiven Antworten. Die [lokale Modellvariante](docs/MODELS.md) kombiniert einen mehrsprachigen Sentence-Transformer mit einem kleinen Sprachmodell. Azure wird nur in einem gesonderten [Labormodus](docs/AZURE.md) aktiviert.
 
@@ -58,6 +58,10 @@ flowchart TD
     J -->|Rückgabe| C
     J -->|Freigabe| K["Abschluss durch Betrieb"]
 ```
+
+## Prüfstatus
+
+Der Workflow **Quality** prüft Python, den Docker-Start einschließlich HTTP-Aufruf und die Terraform-Konfiguration. Der erste Lauf war in allen drei Jobs erfolgreich. Zusätzlich wurden die optionalen Adapter, das lokale Sprachmodell und der Browserablauf separat getestet. Das [Prüfprotokoll](docs/VERIFICATION.md) unterscheidet ausgeführte Tests und ausstehende Cloud-Prüfungen.
 
 ## Reproduzierbare Ergebnisse
 

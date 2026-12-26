@@ -1,6 +1,6 @@
-# Lokales Prüfprotokoll
+# Prüfprotokoll
 
-Die folgenden Aussagen beziehen sich auf einen lokalen Testlauf des Demonstrators. Es wurden weder echte Patienteninformationen noch interne Unternehmensquellen verwendet. Alle fachlichen Beispiele und alle Fallzahlen sind synthetisch.
+Die folgenden Ergebnisse stammen aus lokalen Testläufen und einem separaten Workflow auf GitHub Actions. Es wurden weder echte Patienteninformationen noch interne Unternehmensquellen verwendet. Alle fachlichen Beispiele und alle Fallzahlen sind synthetisch.
 
 | Prüfung | Beobachtung |
 | --- | --- |
@@ -15,10 +15,19 @@ Die folgenden Aussagen beziehen sich auf einen lokalen Testlauf des Demonstrator
 | Terraform | `terraform init -backend=false` mit AzureRM 4.81.0 und `terraform fmt -check` erfolgreich. Alle fünf TF-Dateien mit einem HCL-Parser eingelesen. |
 | Dateipaket | PDF-Metadaten, statische Kontakt- und Geheimnismuster sowie der Inhalt des Auslieferungspakets geprüft. |
 
+## GitHub Actions
+
+Der erste Workflow **Quality** für Commit `3ea1525` lief in allen drei Jobs erfolgreich durch. Die Laufnummer ist 1, die Run-ID ist `51937491077`. Der Code dieses Stands wurde unverändert geprüft.
+
+| Job | Bestätigtes Ergebnis |
+| --- | --- |
+| `python` | Linting, Typprüfung, 73 Kerntests, Benchmark, Schemaabgleich und Upload des Artefakts `quality-report` bestanden. |
+| `image` | Docker Compose prüfte die Konfiguration, baute das Image und startete den Container. Die Anfrage an `/healthz` lieferte den Status `ok`. |
+| `iac` | Formatprüfung, Initialisierung mit gesperrter Provider-Version und `terraform validate` bestanden. Die lokale Socket-Beschränkung war auf dem GitHub-Runner kein Hindernis. |
+
 ## Offene Prüfungen
 
-- `terraform validate` konnte den Provider nicht initialisieren. Die Testumgebung verweigerte den lokalen Unix-Socket des Plugins. Die Konfiguration muss in einer Umgebung mit aktivem Provider validiert und anschließend gegen die Zielsubscription geplant werden.
-- Es war kein Docker-Daemon verfügbar. Ein tatsächlicher Container-Build, die GitLab-Pipeline, die Cloud-Rollen sowie die Bereitstellung in Azure wurden lokal nicht ausgeführt.
+- Ein Terraform-Plan gegen eine Zielsubscription, ein Azure-Livebetrieb, die GitLab-Pipeline und die Cloud-Rollenzuweisungen wurden nicht ausgeführt. Die Infrastrukturprüfung auf GitHub bestätigt die formale Gültigkeit. Verfügbarkeit der Modelle, Kontingente und Berechtigungen müssen vor der Bereitstellung separat geprüft werden.
 - Die Windows-Starter wurden auf einer Linux-Umgebung erstellt. Die Python-Befehle wurden unter Linux getestet. Eine Ausführung auf einem Windows-PC steht aus.
 - Die Tests enthalten Hinweise auf künftige Änderungen an Testbibliotheken. Insbesondere weist der Starlette-Testclient auf den Übergang von httpx zu httpx2 hin. Der getestete Stand ist in den Lockdateien festgehalten.
 - Eine manuelle fachliche Validierung mit einer unabhängigen Organisation und ein Test an realen Daten sind nicht erfolgt.
