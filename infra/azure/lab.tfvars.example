@@ -1,0 +1,8 @@
+# Replace the dummy model identifiers and the globally unique prefix.
+prefix = "ptdemo00000"
+location = "swedencentral"
+models = {
+  chat = { name = "CHOOSE-CHAT", version = "CHOOSE-VERSION", sku = "Standard", capacity = 1 }
+  embedding = { name = "CHOOSE-EMBEDDING", version = "CHOOSE-VERSION", sku = "Standard", capacity = 1 }
+}
+# image_tag remains empty during bootstrap only.

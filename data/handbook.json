@@ -1,0 +1,113 @@
+[
+  [
+    "DOC",
+    "Dokumenteneingang",
+    "import",
+    [
+      [
+        "IMP-415 · PDF-Typ korrigieren",
+        "Bei IMP-415 zuerst content.attachment.contentType prüfen und für ein PDF auf application/pdf setzen. Die empfangenen Bytes separat am PDF-Header prüfen. Die Dateiendung allein reicht für die Freigabe nicht aus.",
+        "Nach der Korrektur genau einen Testimport in der Sandbox starten. Die ursprüngliche Nachricht in Quarantäne lassen, bis die QA den Testbeleg geprüft hat. Als Nachweis genügen Fehlercode und Testlaufnummer."
+      ],
+      [
+        "IMP-422 · Fehlender Inhalt",
+        "Bei IMP-422 jeden Eintrag in DocumentReference.content auf ein vorhandenes attachment prüfen. Für den lokalen Prüfpfad genau einen eingebetteten Anhang verwenden. Wenn Daten fehlen, die Nachricht an die Schnittstellenentwicklung zurückgeben.",
+        "FHIR R4 verlangt bei eingebetteten Daten in Attachment.data auch contentType. Der Demonstrator berücksichtigt nur das lokale PDF-Profil. Der Import von externen Adressen ist in diesem Profil gesperrt."
+      ],
+      [
+        "IMP-409 · Dubletten vermeiden",
+        "Bei IMP-409 den fachlichen Importschlüssel und die bereits gespeicherte Dokumentrevision vergleichen. Gleiche Revisionen nicht erneut zustellen. Abweichende Inhalte unter demselben Schlüssel an die Entwicklung melden.",
+        "Wiederholte Ereignisse mit identischer Ereigniskennung erzeugen nur einen Vorgang. Eine geänderte Nutzlast benötigt eine neue Ereigniskennung. Ohne eindeutige Zuordnung bleibt der Import angehalten."
+      ],
+      [
+        "IMP-413 · Dateigröße",
+        "Die Größenobergrenze der simulierten Eingangsschnittstelle beträgt 8 MiB je PDF. Bei IMP-413 die Größe der dekodierten Bytes prüfen. Keine Dokumente manuell aufteilen, wenn dadurch der fachliche Zusammenhang verloren geht.",
+        "Die separate Metadatenprüfung im Labor akzeptiert ausschließlich synthetische Testnachrichten. Sie simuliert den Größenfehler anhand einer deklarierten Größe. Ein vollständiger Dokumentenupload ist dort nicht vorgesehen."
+      ],
+      [
+        "IMP-410 · Sperrstatus",
+        "Bei IMP-410 zuerst den Status der Dokumentreferenz prüfen. Im Demoprofil sind ausschließlich Dokumente mit dem Status current für den Eingang zugelassen. Als superseded markierte Referenzen werden zurückgestellt.",
+        "Ein als entered-in-error markiertes Dokument darf im Testablauf keine weitere Verarbeitung auslösen. Die Freigabe eines Tickets ändert den fachlichen Dokumentstatus nicht. Zuständig für die Klärung ist das Produktteam."
+      ],
+      [
+        "IMP-460 · Unzulässiger Abruf",
+        "Bei IMP-460 den externen Verweis aus dem Testfall entfernen und eine eingebettete synthetische PDF-Probe verwenden. Die Prüfroutine ruft keine fremden URLs ab. Das Betriebsteam prüft die Quellkonfiguration.",
+        "Der Test akzeptiert eine kleine Beispieldatei als eingebettete Probe. Die vorgeschaltete Größenprüfung ist kein vollständiger PDF-Parser. Eine bestandene Vorprüfung bescheinigt weder Schadensfreiheit noch FHIR-Konformität."
+      ]
+    ]
+  ],
+  [
+    "OPS",
+    "Betrieb und Wiederanlauf",
+    "ops",
+    [
+      [
+        "OPS-503 · Warteschlange",
+        "Bei OPS-503 zuerst die Zustellung pausieren und die Erreichbarkeit des Zielsystems prüfen. Die Warteschlange erhalten und den letzten bestätigten Offset notieren. Für den Wiederanlauf einen einzelnen synthetischen Testfall nutzen.",
+        "Nach zwei erfolgreichen Statusprüfungen im Abstand von 30 Sekunden darf der Betrieb den Testlauf vorschlagen. Erst nach fachlicher Freigabe weitere Nachrichten zustellen. Die Freigabe im Labor führt keinen echten Wiederanlauf aus."
+      ],
+      [
+        "OPS-429 · Drosselung",
+        "Bei OPS-429 die im Header Retry-After angegebene Wartezeit beachten. Fehlt der Header, im Testsystem nach 5, 15 und 45 Sekunden erneut anfragen. Danach die Nachricht in die Fehlerwarteschlange verschieben.",
+        "Bei einer bereits bestätigten Zustellung keinen weiteren Versuch einplanen. Den Zähler je Nachricht führen. Das Betriebsteam untersucht wiederholte Überschreitungen des Kontingents."
+      ],
+      [
+        "OPS-412 · Versionskonflikt",
+        "Bei OPS-412 den aktuellen Stand neu laden und die Versionskennung vergleichen. Änderungen erst nach dem Vergleich erneut mit passendem If-Match senden. Bestehende Änderungen niemals still überschreiben.",
+        "In der lokalen Ticket-API schützt das Feld version vor veralteten Entscheidungen. Ein Konflikt liefert dort HTTP 409. Dieser Mechanismus ist von der simulierten FHIR-Schnittstelle getrennt."
+      ],
+      [
+        "OPS-401 · Dienstzugriff",
+        "Bei OPS-401 die Zielressource des Zugriffstokens sowie die zugewiesene Dienstidentität prüfen. Keine Tokens in das Ticket kopieren. Änderungen an Berechtigungen benötigen eine getrennte Freigabe.",
+        "Die lokale Demo arbeitet mit frei wählbaren Rollen. Im geschützten API-Modus gelten getrennte Schlüssel je Rolle. Der Zugriff auf Azure-Dienste erfolgt mit der verwalteten Identität."
+      ],
+      [
+        "OPS-507 · Speicherengpass",
+        "Bei OPS-507 die Annahme weiterer Nachrichten stoppen und die freie Speicherkapazität prüfen. Den Aufbewahrungsplan prüfen, bevor eine Löschung vorgeschlagen wird. Das System entfernt keine Dokumente automatisch.",
+        "Die Wiederaufnahme erfordert einen erfolgreichen Schreibtest mit synthetischen Daten. Das Betriebsteam prüft die Kapazitätsprognose. Kundendateien gehören nicht in diesen Demonstrator."
+      ],
+      [
+        "OPS-504 · Zeitüberschreitung",
+        "Bei OPS-504 zuerst die Empfangsbestätigung über den Importschlüssel abgleichen. Bei unklarem Ausgang keine automatische Wiederholung auslösen. Erst nach eindeutiger Klärung den Vorgang erneut einplanen.",
+        "Eine Zeitüberschreitung beweist keine fehlgeschlagene Speicherung. Das Betriebsteam erhebt Laufzeit und Anzahl offener Nachrichten ohne Dokumentinhalt. Für den Test nur synthetische Referenzen verwenden."
+      ]
+    ]
+  ],
+  [
+    "QA",
+    "Abnahme und Qualität",
+    "qa",
+    [
+      [
+        "QA-101 · Testbelege",
+        "Für QA-101 jeweils einen positiven PDF-Test und einen negativen Test mit falschem Medientyp ausführen. Erwartet werden eine Annahme und eine kontrollierte Ablehnung mit IMP-415. Den Fehlercode und die Testlaufnummer dokumentieren.",
+        "Der Negativtest darf keinen Schreibvorgang im Zielsystem auslösen. Die Qualitätssicherung vergleicht den Kontrollzähler vor und nach dem Test. Die Vorprüfung im Labor verändert keine Tickets."
+      ],
+      [
+        "QA-102 · Fehlerausgabe",
+        "Für QA-102 die Einträge von OperationOutcome.issue auf severity und code prüfen. Das Feld expression verweist auf die betroffene Stelle. Die Darstellung im Labor enthält ausschließlich vordefinierte Fehlertexte.",
+        "Freitext aus einer Schnittstellenantwort darf nicht ungeprüft im Protokoll landen. Zur Reproduktion reichen technische Statuswerte und das synthetische Muster. Die QA leitet fehlende Pflichtfelder an die Entwicklung weiter."
+      ],
+      [
+        "QA-103 · Rückgabe und Abschluss",
+        "Bei QA-103 muss ein Prüfer den Vorschlag freigeben oder mit einem standardisierten Grund zurückgeben. Eine Rückgabe öffnet die Überarbeitung für den Support. Ein neuer Vorschlag benötigt eine neue Prüfung.",
+        "Erst nach Freigabe darf der Betrieb das Ticket abschließen. Beim Abschluss wird ausschließlich der interne Vorgangsstatus geändert. Der Demonstrator verschickt keine Nachrichten und schreibt in kein Versorgungssystem."
+      ],
+      [
+        "QA-104 · Freigabekriterien",
+        "Für QA-104 Recall bei drei Treffern und die Ablehnung unbelegter Fragen getrennt messen. Zusätzlich muss jede ausgegebene Belegstelle im referenzierten Abschnitt enthalten sein. Ein gutes Ranking ersetzt keine fachliche Stichprobe.",
+        "Bei einer neuen Dokumentrevision zuerst die Regressionstests ausführen. Einen unbelegten Lösungsvorschlag als Fehler markieren. Das Produktteam priorisiert die Nacharbeit nach Häufigkeit und Auswirkung."
+      ],
+      [
+        "QA-105 · Protokollierung",
+        "Bei QA-105 nur technische Kennungen, Rollen, Referenzen, Ergebnisstatus und Laufzeiten aufbewahren. Fragen, Antworttexte und Nutzdaten werden im lokalen Anfrageprotokoll nicht gespeichert. Feedback nutzt feste Bewertungskategorien.",
+        "Für das Labor gilt eine beispielhafte Aufbewahrungsdauer von 14 Tagen für Anfragestatistiken. Den Bereinigungslauf explizit starten. Workflow-Ereignisse unterliegen einer gesonderten Entscheidung und werden nicht mitgelöscht."
+      ],
+      [
+        "QA-106 · Schnittstellenvertrag",
+        "Bei QA-106 ein synthetisches DocumentReference mit einem eingebetteten PDF als positiven Kontrollfall verwenden. Die lokale Vorprüfung meldet ein OperationOutcome. Sie deckt nur eine Auswahl der Regeln von FHIR R4 ab.",
+        "Zum Gegenversuch den Medientyp ändern und den Pfad des Fehlers prüfen. Keine Daten aus einem echten Versorgungssystem verwenden. Für eine vollständige Validierung ist eine zusätzliche profilbezogene Prüfung erforderlich."
+      ]
+    ]
+  ]
+]

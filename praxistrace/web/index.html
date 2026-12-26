@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PraxisTrace AI · Testlabor</title>
+    <link rel="stylesheet" href="/assets/style.css" />
+    <script defer src="/assets/app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="top">
+        <a class="brand" href="#tickets"
+          ><svg aria-hidden="true" width="32" height="32" viewBox="0 0 32 32">
+            <rect width="32" height="32" rx="9" fill="#63e0cd" />
+            <path
+              d="M7 17h5l3-9 4 16 3-9h4"
+              stroke="#0f3040"
+              stroke-width="2.6"
+              fill="none"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            /></svg
+          >PraxisTrace <small>AI</small></a
+        >
+        <nav aria-label="Arbeitsbereiche">
+          <a href="#tickets">Vorgänge</a><a href="#search">Wissenssuche</a
+          ><a href="#lab">FHIR-Prüfung</a><a href="#metrics">Auswertung</a>
+        </nav>
+        <label class="role"
+          >Demorolle<select id="role">
+            <option value="support">Support</option>
+            <option value="qa">QA</option>
+            <option value="ops">Betrieb</option>
+            <option value="product">Produkt</option>
+          </select></label
+        >
+      </div>
+    </header>
+    <main>
+      <div class="heading">
+        <div>
+          <div class="eyebrow"><i></i> Lokales Testlabor</div>
+          <h1 id="page-title">Vorgänge</h1>
+        </div>
+        <div id="engine"></div>
+      </div>
+      <div id="notice" role="status" hidden></div>
+      <section id="tickets">
+        <div class="layout">
+          <div class="panel inbox">
+            <div class="line">
+              <strong id="total">Eingang</strong
+              ><select aria-label="Filter nach Status" id="state">
+                <option value="">Alle Status</option>
+                <option value="open">Offen</option>
+                <option value="review">In Prüfung</option>
+                <option value="returned">Zurückgegeben</option>
+                <option value="approved">Freigegeben</option>
+                <option value="closed">Abgeschlossen</option>
+              </select>
+            </div>
+            <div id="inbox"></div>
+          </div>
+          <div class="panel detail" id="detail" aria-live="polite"></div>
+        </div>
+      </section>
+      <section id="search" hidden>
+        <div class="layout wide">
+          <div class="panel detail">
+            <h2>Technische Frage stellen</h2>
+            <p>
+              Die Antwort verweist auf Textstellen aus dem freigegebenen
+              Dokumentenbestand.
+            </p>
+            <form id="ask">
+              <label for="question">Frage oder Fehlercode</label>
+              <textarea id="question" maxlength="380" required>
+Welcher Medientyp ist bei IMP-415 richtig?</textarea
+              >
+              <div class="line">
+                <select id="area" aria-label="Fachbereich">
+                  <option value="">Alle Bereiche</option>
+                  <option value="import">Dokumenteneingang</option>
+                  <option value="ops">Betrieb</option>
+                  <option value="qa">Qualitätssicherung</option>
+                  <option value="dev">Entwicklung</option>
+                  <option value="product">Produkt</option>
+                </select>
+                <button class="primary">Antwort suchen</button>
+              </div>
+            </form>
+            <div id="answer" aria-live="polite"></div>
+          </div>
+          <aside class="panel detail">
+            <h3>Beispielfragen</h3>
+            <div id="examples"></div>
+            <h3>Dokumentenbestand</h3>
+            <p id="inventory"></p>
+            <p>
+              Nur technische Testfragen eingeben. Keine Patienten- oder
+              Zugangsdaten.
+            </p>
+          </aside>
+        </div>
+      </section>
+      <section id="lab" hidden>
+        <div class="layout equal">
+          <div class="panel detail">
+            <h2>Dokumenteneingang testen</h2>
+            <p>
+              FHIR R4 · DocumentReference mit einer synthetischen Header-Probe.
+              Die Vorprüfung deckt ausgewählte Regeln des lokalen PDF-Profils
+              ab.
+            </p>
+            <label for="sample">Testfall</label
+            ><select id="sample">
+              <option value="wrong">Falscher Medientyp</option>
+              <option value="valid">Gültige Header-Probe</option>
+              <option value="missing">Fehlender Inhalt</option>
+              <option value="size">Zu große Datei</option>
+              <option value="url">Externe Adresse</option>
+              <option value="status">Veraltete Referenz</option>
+            </select>
+            <pre id="payload"></pre>
+            <button id="inspect" class="primary">Vorprüfung starten</button>
+          </div>
+          <div class="panel detail">
+            <h2>OperationOutcome</h2>
+            <div id="outcome" aria-live="polite">
+              <p>
+                Wähle einen Testfall und starte die Vorprüfung. Ein Vorgang wird
+                erst auf Wunsch angelegt.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="metrics" hidden><div id="report"></div></section>
+      <footer>
+        <span
+          >Ausschließlich synthetische Daten · Keine klinische
+          Entscheidungshilfe</span
+        ><a href="/openapi.json">OpenAPI ↗</a>
+      </footer>
+    </main>
+    <dialog id="source">
+      <form method="dialog"><button class="secondary">Schließen</button></form>
+      <div id="excerpt"></div>
+    </dialog>
+  </body>
+</html>

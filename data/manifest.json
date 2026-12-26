@@ -1,0 +1,44 @@
+[
+  {
+    "id": "DOC",
+    "title": "Dokumenteneingang",
+    "area": "import",
+    "path": "manuals/DOC.pdf",
+    "sha256": "382990f719889390945c3e20a1a92747d39ddc6bb705dbee43f82e6fbbfb6707"
+  },
+  {
+    "id": "OPS",
+    "title": "Betrieb und Wiederanlauf",
+    "area": "ops",
+    "path": "manuals/OPS.pdf",
+    "sha256": "fa47b28f063f690592080eb8515dd269f1f4eaa7def9c949281808330a3f1389"
+  },
+  {
+    "id": "QA",
+    "title": "Abnahme und Qualität",
+    "area": "qa",
+    "path": "manuals/QA.pdf",
+    "sha256": "5c0d10175b7b7d0056ee38dd2f7f75b7bf0b55f07e7f3cb54a331d56c10d96b1"
+  },
+  {
+    "id": "REL",
+    "title": "Freigabeprotokoll",
+    "area": "product",
+    "path": "protocols/release.md",
+    "sha256": "bda705b9b945538f955d9e055b0c746e61151f57648a9d8ca556de3093c5af85"
+  },
+  {
+    "id": "DEV",
+    "title": "Entwicklungsprotokoll",
+    "area": "dev",
+    "path": "protocols/interface.md",
+    "sha256": "e316d05853afbb506e02c2eb883a0232f8fec6c4f348c55ab99ab657cc773c74"
+  },
+  {
+    "id": "PM",
+    "title": "Produktentscheidungen",
+    "area": "product",
+    "path": "protocols/product.md",
+    "sha256": "d5c0f4a146f9ce7d47c5f84e7d0faee5a43fa3b4618ac3b92decdec2175c4fe1"
+  }
+]

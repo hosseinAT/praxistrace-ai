@@ -1,0 +1,69 @@
+stages: [verify, package, release]
+
+default:
+  image: python:3.12-slim
+  interruptible: true
+
+variables:
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  OPENBLAS_NUM_THREADS: "1"
+
+verify:
+  stage: verify
+  script:
+    - python -m pip install -r locks/dev.txt
+    - sh scripts/verify.sh
+  artifacts:
+    when: always
+    paths: [artifacts/evaluation.json, artifacts/openapi.json]
+    expire_in: 14 days
+
+prompt-contract:
+  stage: verify
+  script:
+    - python -m pip install -r locks/dev.txt
+    - python -m pytest -q -m regression
+
+optional-adapters:
+  stage: verify
+  script:
+    - python -m pip install -r locks/dev.txt
+    - python -m pip install ".[azure,vectors,frameworks]"
+    - python -m pytest -m extras -q
+
+terraform:
+  stage: verify
+  image:
+    name: hashicorp/terraform:1.12.2
+    entrypoint: [""]
+  script:
+    - terraform -chdir=infra/azure fmt -check
+    - terraform -chdir=infra/azure init -input=false -backend=false -lockfile=readonly
+    - terraform -chdir=infra/azure validate
+
+.azure:
+  image: mcr.microsoft.com/azure-cli:azurelinux3.0
+  id_tokens:
+    AZURE_OIDC:
+      aud: api://AzureADTokenExchange
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH && $CI_COMMIT_REF_PROTECTED == "true" && $ENABLE_AZURE_LAB == "true"'
+  before_script:
+    - az login --service-principal -u "$AZURE_CLIENT_ID" --tenant "$AZURE_TENANT_ID" --federated-token "$AZURE_OIDC" -o none
+    - az account set --subscription "$AZURE_SUBSCRIPTION_ID"
+
+build-image:
+  extends: .azure
+  stage: package
+  script:
+    - sh scripts/cloud-build.sh
+
+release-lab:
+  extends: .azure
+  stage: release
+  interruptible: false
+  resource_group: praxistrace-lab
+  environment: azure-lab
+  needs: [build-image]
+  script:
+    - sh scripts/cloud-release.sh

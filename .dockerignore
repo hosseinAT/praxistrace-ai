@@ -1,0 +1,15 @@
+**
+!Dockerfile
+!locks/
+!locks/*.txt
+!praxistrace/
+!praxistrace/**
+!data/
+!data/**
+!evaluation/
+!evaluation/questions.jsonl
+**/__pycache__/
+**/*.pyc
+**/.env*
+**/*.db
+**/*.sqlite*

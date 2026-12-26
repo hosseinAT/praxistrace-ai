@@ -1,0 +1,22 @@
+services:
+  api:
+    build:
+      context: .
+      args:
+        PROFILE: core
+    ports:
+      - "127.0.0.1:8040:8040"
+    environment:
+      PT_MODE: demo
+      PT_CHUNKING: recursive
+    read_only: true
+    volumes:
+      - demo-data:/app/runtime
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop: [ALL]
+    init: true
+volumes:
+  demo-data:

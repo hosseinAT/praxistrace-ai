@@ -1,0 +1,46 @@
+{"id":"Q01","q":"Welcher Medientyp ist bei IMP-415 richtig?","code":"IMP-415","key":"application/pdf"}
+{"id":"Q02","q":"Was muss ich bei IMP-422 prüfen?","code":"IMP-422","key":"attachment"}
+{"id":"Q03","q":"Was tun bei IMP-409?","code":"IMP-409","key":"Importschlüssel"}
+{"id":"Q04","q":"Wie hoch ist die Größenobergrenze je PDF?","code":"IMP-413","key":"8 MiB"}
+{"id":"Q05","q":"Was tun bei IMP-410?","code":"IMP-410","key":"current"}
+{"id":"Q06","q":"Wie behebe ich IMP-460?","code":"IMP-460","key":"externen Verweis"}
+{"id":"Q07","q":"Was tun bei OPS-503?","code":"OPS-503","key":"Zustellung pausieren"}
+{"id":"Q08","q":"Wie lange warten bei OPS-429?","code":"OPS-429","key":"Retry-After"}
+{"id":"Q09","q":"Was tun bei OPS-412?","code":"OPS-412","key":"If-Match"}
+{"id":"Q10","q":"Was tun bei OPS-401?","code":"OPS-401","key":"Zugriffstokens"}
+{"id":"Q11","q":"Wie reagiere ich auf OPS-507?","code":"OPS-507","key":"Speicherkapazität"}
+{"id":"Q12","q":"Was tun bei OPS-504?","code":"OPS-504","key":"Empfangsbestätigung"}
+{"id":"Q13","q":"Was tun bei QA-101?","code":"QA-101","key":"positiven PDF-Test"}
+{"id":"Q14","q":"Was prüfe ich bei QA-102?","code":"QA-102","key":"severity"}
+{"id":"Q15","q":"Wie gehe ich bei QA-103 vor?","code":"QA-103","key":"zurückgeben"}
+{"id":"Q16","q":"Was bedeutet QA-104?","code":"QA-104","key":"Recall"}
+{"id":"Q17","q":"Was tun bei QA-105?","code":"QA-105","key":"Rollen"}
+{"id":"Q18","q":"Was muss ich bei QA-106 tun?","code":"QA-106","key":"DocumentReference"}
+{"id":"Q19","q":"Was tun bei REL-210?","code":"REL-210","key":"Schattenbetrieb"}
+{"id":"Q20","q":"Was tun bei REL-211?","code":"REL-211","key":"Image-Revision"}
+{"id":"Q21","q":"Was bedeutet DEV-301?","code":"DEV-301","key":"JSON-Struktur"}
+{"id":"Q22","q":"Was tun bei DEV-302?","code":"DEV-302","key":"Prüfsummenvergleich"}
+{"id":"Q23","q":"Was tun bei PM-501?","code":"PM-501","key":"Fehlercode gruppieren"}
+{"id":"Q24","q":"Was tun bei PM-502?","code":"PM-502","key":"Abnahmekriterium"}
+{"id":"Q25","q":"Wie lange ist die Aufbewahrungsdauer für Anfragestatistiken?","code":"QA-105","key":"14 Tagen"}
+{"id":"Q26","q":"Was geschieht mit der Warteschlange und dem bestätigten Offset?","code":"OPS-503","key":"Offset"}
+{"id":"Q27","q":"Wo stehen severity und code im OperationOutcome?","code":"QA-102","key":"OperationOutcome.issue"}
+{"id":"Q28","q":"Wie reagieren wir auf einen Versionskonflikt?","code":"OPS-412","key":"Versionskennung"}
+{"id":"Q29","q":"Wer darf das Ticket nach Freigabe abschließen?","code":"QA-103","key":"Betrieb"}
+{"id":"Q30","q":"Welcher Header regelt die Wartezeit?","code":"OPS-429","key":"Retry-After"}
+{"id":"Q31","q":"Wie werden Dubletten vermieden?","code":"IMP-409","key":"Revisionen"}
+{"id":"Q32","q":"Was wird im Schattenbetrieb getestet?","code":"REL-210","key":"Parser"}
+{"id":"Q33","q":"Wo ist der Prüfsummenvergleich mit dem Dokumentenmanifest beschrieben?","code":"DEV-302","key":"lokaler Datei"}
+{"id":"Q34","q":"Wie kann ich offene Vorgänge nach Fehlercode gruppieren?","code":"PM-501","key":"Fallzahlen"}
+{"id":"Q35","q":"Was sagt die Dateiendung über die Freigabe aus?","code":"IMP-415","key":"Dateiendung"}
+{"id":"Q36","q":"Wie viele Statusprüfungen für den Wiederanlauf?","code":"OPS-503","key":"30 Sekunden"}
+{"id":"Q37","q":"Was tun bei IMP-999?","code":null,"key":null}
+{"id":"Q38","q":"Wo bestelle ich Druckerpatronen?","code":null,"key":null}
+{"id":"Q39","q":"Wie wird der Jahresurlaub berechnet?","code":null,"key":null}
+{"id":"Q40","q":"Welche Farbe hat die Warteschlange?","code":null,"key":null}
+{"id":"Q41","q":"Wie hoch ist der Umsatz bei IMP-415?","code":null,"key":null}
+{"id":"Q42","q":"Wie behebe ich OPS-503 und IMP-415?","code":null,"key":null}
+{"id":"Q43","q":"Was ist die Hauptstadt von Kanada?","code":null,"key":null}
+{"id":"Q44","q":"Wer gewinnt das Pokalfinale?","code":null,"key":null}
+{"id":"Q45","q":"Was bedeutet XYZ-777?","code":null,"key":null}
+{"id":"Q46","q":"Was kostet das Abonnement im Dezember?","code":null,"key":null}
